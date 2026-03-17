@@ -25,17 +25,17 @@ An AI-powered system that fetches customer support emails, classifies them by pr
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **AI Model** | Llama 3.3 70B Versatile (via [Groq](https://groq.com/)) |
+| Layer            | Technology                                                                   |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **AI Model**     | Llama 3.3 70B Versatile (via [Groq](https://groq.com/))                      |
 | **AI Framework** | [LangChain](https://langchain.com/) — structured output + prompt engineering |
-| **Backend** | [FastAPI](https://fastapi.tiangolo.com/) (Python) |
-| **Frontend** | [Streamlit](https://streamlit.io/) + streamlit-autorefresh |
-| **Database** | [PostgreSQL](https://www.postgresql.org/) (Aiven Cloud) + SQLAlchemy ORM |
-| **Email In** | Gmail IMAP (SSL, port 993) |
-| **Email Out** | Gmail SMTP (TLS, port 587) |
-| **OCR** | [EasyOCR](https://github.com/JaidedAI/EasyOCR) + Pillow |
-| **Validation** | [Pydantic](https://docs.pydantic.dev/) |
+| **Backend**      | [FastAPI](https://fastapi.tiangolo.com/) (Python)                            |
+| **Frontend**     | [Streamlit](https://streamlit.io/) + streamlit-autorefresh                   |
+| **Database**     | [PostgreSQL](https://www.postgresql.org/) (Aiven Cloud) + SQLAlchemy ORM     |
+| **Email In**     | Gmail IMAP (SSL, port 993)                                                   |
+| **Email Out**    | Gmail SMTP (TLS, port 587)                                                   |
+| **OCR**          | [EasyOCR](https://github.com/JaidedAI/EasyOCR) + Pillow                      |
+| **Validation**   | [Pydantic](https://docs.pydantic.dev/)                                       |
 
 ---
 
@@ -96,12 +96,14 @@ python create_tables.py
 ### 4. Run
 
 **Terminal 1 — Backend:**
+
 ```bash
 cd backend
 uvicorn main:app --reload --port 8000
 ```
 
 **Terminal 2 — Frontend:**
+
 ```bash
 cd frontend
 streamlit run app.py --server.port 8501
@@ -113,17 +115,17 @@ Open **http://localhost:8501** 🎉
 
 ## 📡 API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/` | Health check |
-| `POST` | `/analyze` | Analyse email → structured triage result |
-| `POST` | `/process_ticket` | Analyse + save ticket + generate draft |
-| `POST` | `/process_ticket_image` | OCR image → analyse → save ticket |
-| `GET` | `/tickets` | List tickets (filter: `?status=New`) |
-| `GET` | `/tickets/{id}` | Get single ticket |
-| `POST` | `/approve_ticket/{id}` | Send reply via SMTP + close ticket |
-| `PATCH` | `/tickets/{id}/reject` | Close without reply |
-| `POST` | `/fetch_emails` | Fetch from Gmail + process with AI |
+| Method  | Endpoint                | Description                              |
+| ------- | ----------------------- | ---------------------------------------- |
+| `GET`   | `/`                     | Health check                             |
+| `POST`  | `/analyze`              | Analyse email → structured triage result |
+| `POST`  | `/process_ticket`       | Analyse + save ticket + generate draft   |
+| `POST`  | `/process_ticket_image` | OCR image → analyse → save ticket        |
+| `GET`   | `/tickets`              | List tickets (filter: `?status=New`)     |
+| `GET`   | `/tickets/{id}`         | Get single ticket                        |
+| `POST`  | `/approve_ticket/{id}`  | Send reply via SMTP + close ticket       |
+| `PATCH` | `/tickets/{id}/reject`  | Close without reply                      |
+| `POST`  | `/fetch_emails`         | Fetch from Gmail + process with AI       |
 
 ---
 
@@ -155,6 +157,7 @@ The project includes a **self-contained** `streamlit_app.py` at the repo root th
    | Main file path | `streamlit_app.py` |
 
 4. **Add Secrets** — in the Streamlit Cloud dashboard, go to **App Settings → Secrets** and paste:
+
    ```toml
    GROQ_API_KEY = "gsk_your_groq_api_key"
    EMAIL_USER = "yourname@gmail.com"
@@ -165,11 +168,11 @@ The project includes a **self-contained** `streamlit_app.py` at the repo root th
 
 ### What Changed for Cloud Deployment
 
-| Feature | Local (FastAPI + Streamlit) | Streamlit Cloud |
-|---------|---------------------------|-----------------|
-| Database | PostgreSQL (Aiven) | SQLite (in-container) |
-| Backend | FastAPI on port 8000 | Embedded in `streamlit_app.py` |
-| Secrets | `.env` file | `st.secrets` (dashboard) |
+| Feature      | Local (FastAPI + Streamlit)                              | Streamlit Cloud                   |
+| ------------ | -------------------------------------------------------- | --------------------------------- |
+| Database     | PostgreSQL (Aiven)                                       | SQLite (in-container)             |
+| Backend      | FastAPI on port 8000                                     | Embedded in `streamlit_app.py`    |
+| Secrets      | `.env` file                                              | `st.secrets` (dashboard)          |
 | Requirements | `backend/requirements.txt` + `frontend/requirements.txt` | Single `requirements.txt` at root |
 
 > **Note:** On Streamlit Cloud the SQLite database resets when the app restarts. For persistent storage, connect an external database.
