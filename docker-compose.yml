@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: finance_backend
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: finance_frontend
+    ports:
+      - "8502:8502"
+    environment:
+      API_BASE_URL: http://backend:8001
+    depends_on:
+      - backend
+    restart: unless-stopped

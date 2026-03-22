@@ -123,7 +123,7 @@ async def lifespan(app: FastAPI):
     # ── Background email polling (Railway keeps the process alive) ──
     EMAIL_POLL_INTERVAL = int(os.getenv("EMAIL_POLL_INTERVAL", "300"))  # seconds (5 min)
     ENABLE_EMAIL_POLLING = os.getenv("ENABLE_EMAIL_POLLING", "true").lower() == "true"
-    _BACKEND_PORT = os.getenv("PORT", "8000")
+    _BACKEND_PORT = os.getenv("PORT", "8001")
 
     async def _background_email_poller():
         """Periodically fetch emails via IMAP in the background."""

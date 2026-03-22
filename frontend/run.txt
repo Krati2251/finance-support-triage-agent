@@ -1,0 +1,35 @@
+Terminal 1 — Backend (FastAPI on 8001):
+
+Set-Location 'c:\Users\Krati Patidar\Desktop\Devops Project\finance-support-triage-agent'
+& 'c:\Users\Krati Patidar\Desktop\Devops Project\.venv\Scripts\python.exe' -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port 8001
+
+Terminal 2 — Frontend (Streamlit on 8502):
+Set-Location 'c:\Users\Krati Patidar\Desktop\Devops Project\finance-support-triage-agent'
+& 'c:\Users\Krati Patidar\Desktop\Devops Project\.venv\Scripts\python.exe' -m streamlit run frontend/app.py --server.port 8502
+
+Open:
+
+http://localhost:8001
+http://localhost:8502
+
+--------------------------------------------------
+Docker (Run Both Services Together)
+--------------------------------------------------
+
+Set-Location 'c:\Users\Krati Patidar\Desktop\Devops Project\finance-support-triage-agent'
+docker compose up --build
+
+Open:
+
+http://localhost:8001
+http://localhost:8502
+
+Stop containers:
+
+docker compose down
+
+View logs:
+
+docker compose logs -f backend
+docker compose logs -f frontend
+

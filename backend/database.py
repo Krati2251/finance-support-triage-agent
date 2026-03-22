@@ -16,14 +16,22 @@ if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 # SQLAlchemy engine & session factory
-# Production-ready pool settings for Railway
-engine = create_engine(
-    DATABASE_URL,
-    echo=False,           # disable SQL logging in production
-    pool_size=5,
-    max_overflow=10,
-    pool_pre_ping=True,   # reconnect on stale connections
-)
+# Use a simpler engine for SQLite to avoid unsupported pool args.
+if DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(
+        DATABASE_URL,
+        echo=False,
+        connect_args={"check_same_thread": False},
+    )
+else:
+    # Production-ready pool settings for Postgres
+    engine = create_engine(
+        DATABASE_URL,
+        echo=False,           # disable SQL logging in production
+        pool_size=5,
+        max_overflow=10,
+        pool_pre_ping=True,   # reconnect on stale connections
+    )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Base class for all ORM models

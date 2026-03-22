@@ -151,6 +151,61 @@ Open **http://localhost:8501** 🎉
 
 ---
 
+## 🐳 Docker Local Demo (stepwise)
+
+This project includes Dockerfiles for both `frontend/` and `backend/` and a `docker-compose.yml` at the repository root to run a full local stack (Postgres + backend + Streamlit frontend).
+
+1) Build and run with the included helper script (Linux/macOS):
+
+```bash
+# make the script executable once
+chmod +x scripts/docker_build_and_run.sh
+./scripts/docker_build_and_run.sh
+```
+
+Or on Windows PowerShell:
+
+```powershell
+.\scripts\docker_build_and_run.ps1
+```
+
+2) What the compose does:
+- `db`: Postgres 13 (persistent volume `db_data`)
+- `backend`: built from `backend/`, exposes port `8000`
+- `frontend`: built from `frontend/`, Streamlit on port `8501`
+
+3) Useful commands for demos and low-level design inspection:
+
+```bash
+# list images built locally
+docker images
+
+# list running containers
+docker ps
+
+# view logs (follow)
+docker-compose logs -f
+
+# stop and remove containers + volumes
+docker-compose down --volumes
+```
+
+4) Tips for a clean demo:
+- Ensure ports `8501`, `8000`, and `5432` are free on your machine.
+- If you need to open a shell inside a running service:
+
+```bash
+# backend shell
+docker-compose exec backend sh
+
+# frontend shell
+docker-compose exec frontend sh
+```
+
+5) Next steps (optional):
+- Add a `Makefile` or GitHub Actions workflow to build images and run integration smoke tests.
+- Add healthchecks for services in `docker-compose.yml` for production parity.
+
 ## 🧠 How the AI Works
 
 1. Email text → **LangChain prompt** → **Groq Llama 3.3 70B** → structured analysis + draft reply

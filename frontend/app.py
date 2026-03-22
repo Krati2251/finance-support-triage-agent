@@ -31,7 +31,8 @@ from templates import (
 # ═══════════════════════════════════════════════════════
 #  CONFIG
 # ═══════════════════════════════════════════════════════
-API = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
+# Local backend runs on 8001 unless overridden via API_BASE_URL.
+API = os.environ.get("API_BASE_URL", "http://127.0.0.1:8001")
 _DIR = Path(__file__).parent
 
 st.set_page_config(
@@ -216,7 +217,7 @@ def _fetch_tickets(status: str = "All"):
         r.raise_for_status()
         return r.json()
     except requests.ConnectionError:
-        st.toast("Backend offline — start FastAPI on port 8000.")
+        st.toast("Backend offline — start FastAPI on port 8001.")
         return []
     except Exception as e:
         st.toast(f"Error: {e}")
