@@ -31,8 +31,8 @@ from templates import (
 # ═══════════════════════════════════════════════════════
 #  CONFIG
 # ═══════════════════════════════════════════════════════
-# Local backend runs on 8001 unless overridden via API_BASE_URL.
-API = os.environ.get("API_BASE_URL", "http://127.0.0.1:8001")
+# Local backend runs on 8000 unless overridden via API_BASE_URL.
+API = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
 _DIR = Path(__file__).parent
 
 st.set_page_config(
@@ -213,11 +213,11 @@ def _search_match(tkt: dict, query: str) -> bool:
 def _fetch_tickets(status: str = "All"):
     try:
         params = {} if status == "All" else {"status": status}
-        r = requests.get(f"{API}/tickets", params=params, timeout=10)
+        r = requests.get(f"{API}/tickets", params=params, timeout=60)
         r.raise_for_status()
         return r.json()
     except requests.ConnectionError:
-        st.toast("Backend offline — start FastAPI on port 8001.")
+        st.toast("Backend offline — start FastAPI on port 8000.")
         return []
     except Exception as e:
         st.toast(f"Error: {e}")
@@ -226,7 +226,7 @@ def _fetch_tickets(status: str = "All"):
 
 def _api_approve(tid: str):
     try:
-        r = requests.post(f"{API}/approve_ticket/{tid}", timeout=30)
+        r = requests.patch(f"{API_BASE}/tickets/{ticket_id}/approve", timeout=10)
         r.raise_for_status()
         return r.json()
     except Exception as e:
@@ -273,7 +273,7 @@ def _api_fetch_emails(include_read: bool = False, max_emails: int = 5):
 def _api_dashboard_metrics():
     """Fetch enterprise dashboard metrics from the backend."""
     try:
-        r = requests.get(f"{API}/dashboard_metrics", timeout=15)
+        r = requests.get(f"{API}/dashboard_metrics", timeout=60)
         r.raise_for_status()
         return r.json()
     except Exception:
